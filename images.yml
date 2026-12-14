@@ -1,7 +1,7 @@
 # Pinned image tags, bumped by each app's CI.
 services:
   mathauth:
-    image: mthaller/mathauth:7983449ea88a6f1b21016ff0b0b8decd5663e1e0
+    image: mthaller/mathauth:eedb002639ca405221ddafbbaf605c23eb2484cd@sha256:6dce8b295e666a94cf0cccabf41a9a2ac09fd46a834dfc0076c7de69654f56c2
   mathahub:
     image: mthaller/mathahub:0983b78cd1d76e06ccd6e6895eb8620d962baeba
   extensible-checklist:
