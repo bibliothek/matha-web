@@ -3,7 +3,7 @@ services:
   mathauth:
     image: mthaller/mathauth:eedb002639ca405221ddafbbaf605c23eb2484cd@sha256:6dce8b295e666a94cf0cccabf41a9a2ac09fd46a834dfc0076c7de69654f56c2
   mathahub:
-    image: mthaller/mathahub:0983b78cd1d76e06ccd6e6895eb8620d962baeba
+    image: mthaller/mathahub:bd7fc56f5f9e6a03c2380714325497e642fac2af@sha256:f1df9abad8103d6a61902a8b1ef1fe0dbb5103884443d37bc7e4ae37f83669f5
   extensible-checklist:
     image: mthaller/extensiblechecklist:690ea8f66008d8a25e1efd491b4de68db9a8a73c@sha256:c7ad817d7dbe1d5615d7b58b96dc7517211d94d4d70436dfb64d32615304572a
   adventrunner:
