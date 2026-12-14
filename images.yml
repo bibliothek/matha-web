@@ -1,7 +1,7 @@
 # Pinned images (tag@digest), bumped by each app's CI. The digest is what gets pulled.
 services:
   mathauth:
-    image: mthaller/mathauth:238ff0d120240735f4362b63814ea31f79f016b4@sha256:2e587ddd4d8e8d8bcfb539a3ac18bd6b8233779fefdd1bcaef38719a288fc79a
+    image: mthaller/mathauth:077e078b302a4c8b06f93d93b72f7fb288e8eba1@sha256:ebd1fc8b37295c3bac36cfd94c54045a518a0dbcd4532bdcadb3e9f59cc33b60
   mathahub:
     image: mthaller/mathahub:bd7fc56f5f9e6a03c2380714325497e642fac2af@sha256:f1df9abad8103d6a61902a8b1ef1fe0dbb5103884443d37bc7e4ae37f83669f5
   extensible-checklist:
