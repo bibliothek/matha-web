@@ -7,6 +7,6 @@ services:
   extensible-checklist:
     image: mthaller/extensiblechecklist:690ea8f66008d8a25e1efd491b4de68db9a8a73c@sha256:c7ad817d7dbe1d5615d7b58b96dc7517211d94d4d70436dfb64d32615304572a
   adventrunner:
-    image: mthaller/adventrunner:ceb4535aec9426cfd9ca55952fe2b6f6fc14dcff@sha256:922efb47933c488fce9e7255db5ef8140859dfddeb1711b1ab4788415883aced
+    image: mthaller/adventrunner:87c7dcb06a339e0893038713d003f6cf3e177e37@sha256:81ae2b1e95c22495e5678e30385bb97f9edfea54c9432a42900892fb9415dc59
   cloudflared:
     image: cloudflare/cloudflared:2026.10.4@sha256:c6c7ae1d5dfdcb094ad344ed68ccffc26635c9c6be80965664c33baf064b0515
