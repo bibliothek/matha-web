@@ -167,7 +167,13 @@ roll back by hand, edit `images.yml` or `git revert` a bump.
 
 `scripts/update.sh` pulls this repo and the images, for cron. Compose
 recreates only the services whose image actually changed — everything else
-keeps running, tunnel included:
+keeps running, tunnel included.
+
+It only pulls commits that do nothing but change image pins in `images.yml`
+(`mthaller/*` by commit SHA and digest, `cloudflared` by version and digest).
+Anything else — the compose file, the scripts, a new service — decides what
+runs as root on the host, so the script stops with exit 1 and lists the
+changes. Review them, `git pull`, and the next run carries on:
 
 ```bash
 sudo tee /etc/cron.d/matha-web-update >/dev/null <<'EOF'

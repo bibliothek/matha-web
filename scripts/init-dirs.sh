@@ -6,11 +6,8 @@
 #   sudo ./scripts/init-dirs.sh
 set -euo pipefail
 
-repo_dir="$(cd "$(dirname "$0")/.." && pwd)"
-if [[ -f "$repo_dir/.env" ]]; then
-  set -a; . "$repo_dir/.env"; set +a
-fi
-data_root="${DATA_ROOT:-/app}"
+. "$(dirname "$0")/common.sh"
+data_root="$(setting DATA_ROOT /app)"
 app_uid=1654
 
 mkdir -p "$data_root"/mathauth/{data/keys,config,certs} \
