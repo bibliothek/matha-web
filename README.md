@@ -158,8 +158,9 @@ docker compose down                             # stop (state on disk survives)
 
 ### Updating
 
-Image tags are pinned in [`images.yml`](images.yml) as commit SHAs. After a
-successful build on its default branch, each app's CI commits its new tag there
+Images are pinned in [`images.yml`](images.yml) as `<commit SHA>@sha256:<digest>`;
+the digest is what gets pulled, so a re-pushed tag cannot change what runs. After a
+successful build on its default branch, each app's CI commits its new tag and digest there
 (needs a `MATHA_WEB_TOKEN` secret with write access to this repo). To deploy or
 roll back by hand, edit `images.yml` or `git revert` a bump.
 

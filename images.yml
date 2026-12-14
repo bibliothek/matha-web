@@ -1,4 +1,4 @@
-# Pinned image tags, bumped by each app's CI.
+# Pinned images (tag@digest), bumped by each app's CI. The digest is what gets pulled.
 services:
   mathauth:
     image: mthaller/mathauth:eedb002639ca405221ddafbbaf605c23eb2484cd@sha256:6dce8b295e666a94cf0cccabf41a9a2ac09fd46a834dfc0076c7de69654f56c2
@@ -9,4 +9,4 @@ services:
   adventrunner:
     image: mthaller/adventrunner:35ed16fcb23d5e65b62e3efec684d26f45b994f7@sha256:7fded88c3caeab6f2f4010d1f3af601ffc436de1d6fa7e3fc97d58a8ecf37a37
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.4
+    image: cloudflare/cloudflared:2026.10.4@sha256:c6c7ae1d5dfdcb094ad344ed68ccffc26635c9c6be80965664c33baf064b0515
