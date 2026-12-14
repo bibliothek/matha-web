@@ -124,6 +124,7 @@ secrets, redirect URIs). Everything else is driven by `.env`:
 | `MATHAUTH_SIGNING_CERT_PATH` / `MATHAUTH_ENCRYPTION_CERT_PATH` / `MATHAUTH_CERT_PASSWORD` | Token certificates, mounted from `DATA_ROOT/mathauth/certs` |
 | `AR_AUTH0_CLIENT_ID` / `AR_AUTH0_CLIENT_SECRET` | AdventRunner's Auth0 management-API client |
 | `AR_STRAVA_CLIENT_ID` / `AR_STRAVA_CLIENT_SECRET` | AdventRunner's Strava app |
+| `AR_STRAVA_WEBHOOK_SECRET_PATH` | Secret path segment of the Strava webhook: subscription `callback_url` is `https://adventrunner.com/api/webhooks/strava/<value>`. URL-safe (`openssl rand -hex 32`). |
 | `MATHAHUB_CLIENT_ID` / `MATHAHUB_CLIENT_SECRET` | MathaHub's credentials — must match `oidc-clients.json` |
 | `CHECKLIST_CLIENT_ID` / `CHECKLIST_CLIENT_SECRET` | The Checklist's credentials — must match `oidc-clients.json` |
 | `DATA_ROOT` | Base host directory for all app state (default `/app`) |
