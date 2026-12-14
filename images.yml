@@ -5,7 +5,7 @@ services:
   mathahub:
     image: mthaller/mathahub:0983b78cd1d76e06ccd6e6895eb8620d962baeba
   extensible-checklist:
-    image: mthaller/extensiblechecklist:b56adc8459e799dd2761da74de0ec4053c0ead8d
+    image: mthaller/extensiblechecklist:690ea8f66008d8a25e1efd491b4de68db9a8a73c@sha256:c7ad817d7dbe1d5615d7b58b96dc7517211d94d4d70436dfb64d32615304572a
   adventrunner:
     image: mthaller/adventrunner:35ed16fcb23d5e65b62e3efec684d26f45b994f7@sha256:7fded88c3caeab6f2f4010d1f3af601ffc436de1d6fa7e3fc97d58a8ecf37a37
   cloudflared:
