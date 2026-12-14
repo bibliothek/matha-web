@@ -9,14 +9,11 @@
 # KEEP_DAYS   retention         (default 60)
 set -euo pipefail
 
-repo_dir="$(cd "$(dirname "$0")/.." && pwd)"
-if [[ -f "$repo_dir/.env" ]]; then
-  set -a; . "$repo_dir/.env"; set +a
-fi
+. "$(dirname "$0")/common.sh"
 
-src="${DATA_ROOT:-/app}"
-dest="${BACKUP_DIR:-/var/backups/matha-web}"
-keep_days="${KEEP_DAYS:-60}"
+src="$(setting DATA_ROOT /app)"
+dest="$(setting BACKUP_DIR /var/backups/matha-web)"
+keep_days="$(setting KEEP_DAYS 60)"
 
 echo "=== $(date '+%Y-%m-%dT%H:%M:%S%z')"
 
