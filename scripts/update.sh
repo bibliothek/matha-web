@@ -18,5 +18,7 @@ as_owner=()
 [ "$(id -u)" -eq 0 ] && as_owner=(runuser -u "$(stat -c %U .)" --)
 "${as_owner[@]}" git pull -q --ff-only
 docker compose pull -q --ignore-pull-failures
+# Ownership must match the uids in docker-compose.yml before containers start.
+[ "$(id -u)" -eq 0 ] && ./scripts/init-dirs.sh >/dev/null
 docker compose up -d
 docker image prune -f

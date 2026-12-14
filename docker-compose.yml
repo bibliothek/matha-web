@@ -6,9 +6,16 @@ x-logging: &logging
     max-size: "10m"
     max-file: "3"
 
+# For images that don't set USER themselves: uid 1654 is $APP_UID in the .NET images.
+x-nonroot: &nonroot
+  user: "1654:1654"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
 services:
   mathauth:
     extends: { file: images.yml, service: mathauth }
+    <<: *nonroot
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
@@ -21,7 +28,7 @@ services:
       Certificates__EncryptionPath: ${MATHAUTH_ENCRYPTION_CERT_PATH-}
       Certificates__Password: ${MATHAUTH_CERT_PASSWORD-}
     volumes:
-      - ${DATA_ROOT:-/app}/mathauth/data:/app/data
+      - ${DATA_ROOT:-/app}/mathauth/data:/app/data   # writable, uid 1654
       - ${DATA_ROOT:-/app}/mathauth/config:/app/config:ro
       - ${DATA_ROOT:-/app}/mathauth/certs:/app/certs:ro
     networks: [matha]
@@ -61,6 +68,7 @@ services:
 
   adventrunner:
     extends: { file: images.yml, service: adventrunner }
+    <<: *nonroot
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
@@ -70,7 +78,7 @@ services:
       AR_Strava_ClientId: ${AR_STRAVA_CLIENT_ID:?set AR_STRAVA_CLIENT_ID in .env}
       AR_Strava_ClientSecret: ${AR_STRAVA_CLIENT_SECRET:?set AR_STRAVA_CLIENT_SECRET in .env}
     volumes:
-      - ${DATA_ROOT:-/app}/adventrunner/data:/app/data
+      - ${DATA_ROOT:-/app}/adventrunner/data:/app/data   # writable, uid 1654
     networks: [matha]
     logging: *logging
 

@@ -24,18 +24,19 @@ match on both sides.
 All persistent state is bind-mounted from `DATA_ROOT/<appname>/` (default `/app`):
 
 ```
-/app/mathauth/data                      SQLite DB                        (root)
-/app/mathauth/data/keys                 data-protection keys             (root)
-/app/mathauth/config/oidc-clients.json  client registrations             (root, ro)
-/app/mathauth/certs                     signing.pfx, encryption.pfx      (root, ro)
+/app/mathauth/data                      SQLite DB                        (uid 1654)
+/app/mathauth/data/keys                 data-protection keys             (uid 1654)
+/app/mathauth/config/oidc-clients.json  client registrations             (root:1654, ro)
+/app/mathauth/certs                     signing.pfx, encryption.pfx      (root:1654, ro)
 /app/mathahub/links/<user>.json         per-user link configs            (uid 1654)
 /app/extensible-checklist/data          SQLite DB                        (uid 1654)
-/app/adventrunner/data                  users/ + shared-links/ JSON      (root)
+/app/adventrunner/data                  users/ + shared-links/ JSON      (uid 1654)
 ```
 
-MathaHub and the Checklist run as uid 1654, and bind mounts do not inherit the
-image's ownership, so those two directories must be chowned or the apps cannot
-write. `scripts/init-dirs.sh` creates the tree, sets that up, and drops an empty
+All four apps run as uid 1654, and bind mounts do not inherit the image's
+ownership, so the data directories must be chowned or the apps cannot write
+(and MathAuth cannot read its config and certs). `scripts/init-dirs.sh` creates
+the tree, sets that up, and drops an empty
 `oidc-clients.json` to fill in (an existing one is left alone):
 
 ```bash
@@ -78,13 +79,13 @@ docker compose logs -f
 ```
 
 **Re-run `sudo ./scripts/init-dirs.sh` whenever you drop files into the data
-directories by hand.** Files copied in as root stay root-owned, and MathaHub and
-the Checklist run as uid 1654 — they need to write the files themselves, not
-just the directory. Without the re-run, SQLite fails with *"attempt to write a
-readonly database"* and MathaHub's Edit page silently never saves. The script's
-`chown -R` repairs this, and re-running is safe: it leaves an existing
-`oidc-clients.json` alone. MathAuth and AdventRunner run as root, so their files
-are fine either way.
+directories by hand.** Files copied in as root stay root-owned, and the apps
+run as uid 1654 — they need to write the files themselves, not just the
+directory. Without the re-run, SQLite fails with *"attempt to write a readonly
+database"*, MathaHub's Edit page silently never saves and MathAuth cannot read
+freshly copied certs. The script's `chown -R` repairs this, and re-running is
+safe: it leaves an existing `oidc-clients.json` alone. `scripts/update.sh` runs
+it too when started as root.
 
 ### Cloudflare Tunnel
 
