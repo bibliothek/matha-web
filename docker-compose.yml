@@ -6,16 +6,15 @@ x-logging: &logging
     max-size: "10m"
     max-file: "3"
 
-# For images that don't set USER themselves: uid 1654 is $APP_UID in the .NET images.
-x-nonroot: &nonroot
-  user: "1654:1654"
+x-hardening: &hardening
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
 
 services:
   mathauth:
     extends: { file: images.yml, service: mathauth }
-    <<: *nonroot
+    <<: *hardening
+    user: "1654:1654"   # $APP_UID in the .NET images; this image does not set USER
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
@@ -36,6 +35,7 @@ services:
 
   mathahub:
     extends: { file: images.yml, service: mathahub }
+    <<: *hardening
     restart: unless-stopped
     depends_on: [mathauth]
     environment:
@@ -52,6 +52,7 @@ services:
 
   extensible-checklist:
     extends: { file: images.yml, service: extensible-checklist }
+    <<: *hardening
     restart: unless-stopped
     depends_on: [mathauth]
     environment:
@@ -68,7 +69,8 @@ services:
 
   adventrunner:
     extends: { file: images.yml, service: adventrunner }
-    <<: *nonroot
+    <<: *hardening
+    user: "1654:1654"   # $APP_UID in the .NET images; this image does not set USER
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
